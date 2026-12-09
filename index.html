@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>BÓNG CHÀY XẾP CÂU TIẾNG ANH — 1020 Câu</title>
+<title>BÓNG CHÀY XẾP CÂU TIẾNG ANH — 1020 Câu (v5 - Mobile Fix)</title>
 <style>
   :root {
     --primary: #0284c7;
@@ -21,12 +21,15 @@
     -webkit-tap-highlight-color: transparent;
     user-select: none;
   }
+  :root {
+    --app-height: 100dvh;
+  }
   html, body {
     margin: 0;
     padding: 0;
     width: 100%;
-    height: 100dvh;
-    min-height: -webkit-fill-available;
+    height: var(--app-height);
+    max-height: var(--app-height);
     overflow: hidden;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background: #0f172a;
@@ -36,10 +39,11 @@
     display: flex;
     flex-direction: column;
     width: 100%;
-    height: 100dvh;
-    max-height: 100%;
+    height: var(--app-height);
+    max-height: var(--app-height);
     min-height: 0;
-    position: relative;
+    position: fixed;
+    inset: 0;
     overflow: hidden;
   }
   #topbar {
@@ -132,7 +136,7 @@
     padding: 6px 14px;
     background: rgba(255, 255, 255, 0.94);
     border-bottom: 1px solid var(--border);
-    font-size: 17px;
+    font-size: 18px;
     z-index: 9;
   }
   #viMeaning {
@@ -149,7 +153,7 @@
     position: relative;
     flex: 1 1 auto;
     width: 100%;
-    min-height: 170px;
+    min-height: 120px;
     overflow: hidden;
     touch-action: none;
   }
@@ -201,7 +205,7 @@
     border: 2px dashed #94a3b8;
   }
   .tray-placeholder {
-    font-size: 15.5px;
+    font-size: 18px;
     font-weight: 700;
     color: #334155;
   }
@@ -210,14 +214,14 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 68px;
-    height: 46px;
-    padding: 0 14px;
+    min-width: 85px;
+    height: 57.5px;
+    padding: 0 17.5px;
     border-radius: 999px;
     background: radial-gradient(circle at 30% 28%, #ffffff 0%, #f1f5f9 65%, #cbd5e1 100%);
-    border: 2.5px solid #dc2626;
+    border: 3px solid #dc2626;
     box-shadow: 0 3px 8px rgba(15, 23, 42, 0.22);
-    font-size: 15px;
+    font-size: 18.75px;
     font-weight: 800;
     color: #0f172a;
     cursor: grab;
@@ -242,7 +246,7 @@
     left: -4px;
     background: #0f172a;
     color: #fff;
-    font-size: 10px;
+    font-size: 18px;
     font-weight: 800;
     width: 18px;
     height: 18px;
@@ -252,7 +256,7 @@
     justify-content: center;
   }
   #btnConfirmSentence {
-    font-size: 14px;
+    font-size: 18px;
     padding: 7px 16px;
     border-radius: 12px;
     background: #16a34a;
@@ -286,7 +290,7 @@
   }
   .ctrl-btn {
     padding: 9px 14px;
-    font-size: 14px;
+    font-size: 18px;
     font-weight: 800;
     border-radius: 12px;
     border: none;
@@ -299,22 +303,23 @@
   .ctrl-btn.swing {
     background: #ea580c;
     padding: 9px 20px;
-    font-size: 15px;
+    font-size: 18px;
   }
   .ctrl-btn.undo {
     background: #0284c7;
   }
 
   #startOverlay {
-    position: absolute;
+    position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.58);
+    background: rgba(15, 23, 42, 0.65);
     backdrop-filter: blur(4px);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 16px;
-    z-index: 28;
+    padding: 12px;
+    overflow-y: auto;
+    z-index: 40;
   }
   #startOverlay.hidden {
     display: none;
@@ -346,7 +351,7 @@
     border: 1px solid #cbd5e1;
   }
   .start-status {
-    font-size: 15.5px;
+    font-size: 18px;
     font-weight: 700;
     color: #15803d;
     background: #dcfce7;
@@ -368,18 +373,20 @@
 
   .modal-banner {
     display: none;
-    position: absolute;
+    position: fixed;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: min(92%, 470px);
+    width: min(94%, 470px);
+    max-height: calc(var(--app-height) - 24px);
+    overflow-y: auto;
     background: rgba(255, 255, 255, 0.98);
     border: 2px solid #22c55e;
-    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.3);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.35);
     border-radius: 20px;
-    padding: 18px 20px;
+    padding: 14px 16px;
     text-align: center;
-    z-index: 25;
+    z-index: 45;
     animation: popIn 0.22s ease-out;
   }
   .modal-banner.show {
@@ -396,7 +403,7 @@
     to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
   }
   .celeb-title {
-    font-size: 17px;
+    font-size: 20px;
     font-weight: 800;
     color: #15803d;
     margin-bottom: 6px;
@@ -469,7 +476,7 @@
     transform: translateX(-50%);
     background: #0f172a;
     color: #ffffff;
-    font-size: 17px;
+    font-size: 18px;
     font-weight: 600;
     padding: 7px 14px;
     border-radius: 999px;
@@ -484,30 +491,72 @@
 
   @media (max-width: 640px) {
     #topbar {
-      padding: 5px 8px;
-      gap: 4px;
+      padding: 4px 6px;
+      gap: 3px;
     }
     .badge, select, button {
-      font-size: 8px;
-      padding: 4px 7px;
+      font-size: 11px;
+      padding: 4px 6px;
       border-radius: 8px;
     }
     #hintbar {
-      padding: 4px 10px;
-      font-size: 17px;
+      padding: 4px 8px;
+      font-size: 18px;
     }
     #subHint {
       display: none;
     }
+    #traySection {
+      padding: 5px 8px;
+      gap: 4px;
+    }
+    .tray-title {
+      font-size: 18px;
+    }
+    #ballTray {
+      min-height: 44px;
+      max-height: 96px;
+      overflow-y: auto;
+      padding: 4px 6px;
+      gap: 6px;
+    }
     .ball-chip {
-      min-width: 56px;
-      height: 38px;
-      padding: 0 10px;
-      font-size: 17px;
+      min-width: 64px;
+      height: 42px;
+      padding: 0 12px;
+      font-size: 18px;
+    }
+    #mobileControls {
+      padding: 5px 8px calc(6px + env(safe-area-inset-bottom, 0px));
     }
     .ctrl-btn {
-      padding: 8px 11px;
+      padding: 7px 10px;
       font-size: 18px;
+    }
+    .start-card {
+      padding: 14px 12px;
+      max-height: calc(var(--app-height) - 20px);
+      overflow-y: auto;
+    }
+    .start-title {
+      font-size: 19px;
+      margin-bottom: 6px;
+    }
+    .start-desc {
+      font-size: 18px;
+      line-height: 1.45;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .start-status {
+      font-size: 18px;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+      min-height: 32px;
+    }
+    #btnStartGame {
+      padding: 10px 18px;
+      font-size: 15px;
     }
   }
 </style>
@@ -522,9 +571,9 @@
       <span class="badge timer" id="timerBadge">Thời gian: 5:00</span>
       <select id="timeSelect" title="Chọn thời gian chơi">
         <option value="120">Thời gian: 2 phút</option>
-        <option value="300" selected>Thời gian: 5 phút</option>
+        <option value="300" >Thời gian: 5 phút</option>
         <option value="600">Thời gian: 10 phút</option>
-        <option value="900">Thời gian: 15 phút</option>
+        <option value="900"selected>Thời gian: 15 phút</option>
         <option value="1800">Thời gian: 30 phút</option>
         <option value="infinite">Thời gian: Vô hạn</option>
       </select>
@@ -903,7 +952,7 @@ const bat = {
   x: 0,
   y: 160,
   targetY: 160,
-  length: 84,
+  length: 105,
   swingTimer: 0,      // > 0 when swinging
   swingDuration: 0.28,
   hitWindowOpen: false,
@@ -981,17 +1030,25 @@ function rebuildDeck(resetPointer = true) {
   if (resetPointer) deckPointer = 0;
 }
 
+function syncViewportHeight() {
+  const vh = (window.visualViewport && window.visualViewport.height)
+    ? Math.round(window.visualViewport.height)
+    : window.innerHeight;
+  document.documentElement.style.setProperty("--app-height", vh + "px");
+}
+
 function resizeCanvas() {
+  syncViewportHeight();
   const wrap = document.getElementById("stageWrap");
   const rect = wrap.getBoundingClientRect();
-  const w = Math.max(300, Math.floor(rect.width));
-  const h = Math.max(170, Math.floor(rect.height));
+  const w = Math.max(280, Math.floor(rect.width));
+  const h = Math.max(120, Math.floor(rect.height));
   if (canvas.width !== w || canvas.height !== h) {
     canvas.width = w;
     canvas.height = h;
-    bat.x = Math.max(180, w - Math.max(76, w * 0.13));
-    bat.y = Math.min(Math.max(46, bat.y), h - 46);
-    bat.targetY = Math.min(Math.max(46, bat.targetY), h - 46);
+    bat.x = Math.max(160, w - Math.max(72, w * 0.13));
+    bat.y = Math.min(Math.max(44, bat.y), h - 44);
+    bat.targetY = Math.min(Math.max(44, bat.targetY), h - 44);
   }
 }
 
@@ -1153,7 +1210,7 @@ function spawnNextBaseball() {
     y: spawnY,
     vx: baseVx,
     vy: vy,
-    r: Math.max(22, Math.min(30, 15 + item.word.length * 1.6)),
+    r: Math.max(27.5, Math.min(37.5, (15 + item.word.length * 1.6) * 1.25)),
     spin: 0
   };
   sfx.playPitchLaunch();
@@ -1526,15 +1583,15 @@ function drawBaseball(ball) {
   ctx.restore();
 
   // Dark pill label behind English word so it's crystal clear while flying
-  const fontSize = canvas.width < 600 ? 13 : 15;
+  const fontSize = canvas.width < 600 ? 16.25 : 18.75;
   ctx.font = `800 ${fontSize}px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`;
   const textW = ctx.measureText(ball.word).width;
-  const pillW = Math.max(ball.r * 1.65, textW + 14);
-  const pillH = 22;
+  const pillW = Math.max(ball.r * 1.65, textW + 18);
+  const pillH = 27.5;
 
   ctx.fillStyle = ball.state === "rebounding" ? "rgba(22, 163, 74, 0.92)" : "rgba(15, 23, 42, 0.86)";
   ctx.beginPath();
-  ctx.roundRect(-pillW / 2, -pillH / 2, pillW, pillH, 11);
+  ctx.roundRect(-pillW / 2, -pillH / 2, pillW, pillH, 13.75);
   ctx.fill();
 
   ctx.fillStyle = "#ffffff";
@@ -1547,7 +1604,7 @@ function drawBaseball(ball) {
 
 function drawControllableBat() {
   ctx.save();
-  const handleX = bat.x + 18;
+  const handleX = bat.x + 22.5;
   const handleY = bat.y;
 
   // Swing angle: resting upright-diagonal, swings forward to the left (-125 deg)
@@ -1562,14 +1619,14 @@ function drawControllableBat() {
     ctx.strokeStyle = "rgba(253, 224, 71, 0.55)";
     ctx.lineWidth = 6;
     ctx.beginPath();
-    ctx.arc(handleX, handleY, bat.length * 0.82, Math.PI + 0.3, Math.PI + 1.45);
+    ctx.arc(handleX, handleY, bat.length * 0.85, Math.PI + 0.3, Math.PI + 1.45);
     ctx.stroke();
   }
 
   // Batter hands / glove indicator
   ctx.fillStyle = "#f97316";
   ctx.beginPath();
-  ctx.arc(handleX + 6, handleY, 13, 0, Math.PI * 2);
+  ctx.arc(handleX + 7.5, handleY, 16.25, 0, Math.PI * 2);
   ctx.fill();
   ctx.strokeStyle = "#ffffff";
   ctx.lineWidth = 2;
@@ -1582,21 +1639,21 @@ function drawControllableBat() {
   // Bat knob & grip
   ctx.fillStyle = "#1e293b";
   ctx.beginPath();
-  ctx.roundRect(-6, -24, 12, 26, 4);
+  ctx.roundRect(-7.5, -30, 15, 32.5, 5);
   ctx.fill();
 
   // Wooden barrel extending upwards in local coords
-  const batGrad = ctx.createLinearGradient(-10, -bat.length, 10, -bat.length);
+  const batGrad = ctx.createLinearGradient(-12.5, -bat.length, 12.5, -bat.length);
   batGrad.addColorStop(0, "#b45309");
   batGrad.addColorStop(0.45, "#fbbf24");
   batGrad.addColorStop(1, "#92400e");
 
   ctx.fillStyle = batGrad;
   ctx.beginPath();
-  ctx.moveTo(-4, -22);
-  ctx.lineTo(-9, -bat.length);
-  ctx.arc(0, -bat.length, 9, Math.PI, 0, false);
-  ctx.lineTo(4, -22);
+  ctx.moveTo(-5, -27.5);
+  ctx.lineTo(-11.25, -bat.length);
+  ctx.arc(0, -bat.length, 11.25, Math.PI, 0, false);
+  ctx.lineTo(5, -27.5);
   ctx.closePath();
   ctx.fill();
 
@@ -1660,10 +1717,10 @@ function loop(nowMs = 0) {
 
         // Check collision with bat when swinging
         if (bat.swingTimer > 0 && !bat.alreadyHitThisSwing) {
-          const hitZoneX = bat.x - 18;
+          const hitZoneX = bat.x - 22.5;
           const dx = Math.abs(activeBall.x - hitZoneX);
           const dy = Math.abs(activeBall.y - bat.y);
-          if (dx <= 58 && dy <= 58) {
+          if (dx <= 72.5 && dy <= 72.5) {
             // HIT! Ball rebounds back to the left and falls downward
             bat.alreadyHitThisSwing = true;
             activeBall.state = "rebounding";
@@ -1861,6 +1918,7 @@ document.getElementById("btnSound").addEventListener("click", (e) => {
 });
 
 window.addEventListener("resize", resizeCanvas);
+if (window.visualViewport) { window.visualViewport.addEventListener("resize", resizeCanvas); }
 
 ballSpeedMultiplier = getBallSpeedMultiplier();
 applySelectedTimeLimit();
